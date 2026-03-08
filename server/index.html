@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#667eea" />
+  <link rel="manifest" href="/manifest.json">
+  <title>AI.pang - Home</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f3f4f6;
+    }
+
+    header {
+      background: #667eea;
+      color: white;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header a.logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: white;
+      text-decoration: none;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 10px;
+    }
+
+    .nav-tabs button {
+      background: transparent;
+      border: none;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 8px 12px;
+      border-radius: 4px;
+      transition: background 0.2s;
+    }
+
+    .nav-tabs button:hover,
+    .nav-tabs button.active {
+      background: rgba(255,255,255,0.2);
+    }
+
+    .tab-content {
+      display: none;
+      padding: 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    section {
+      margin-bottom: 40px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #eef2ff;
+      font-size: 0.9rem;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#" class="logo">AI.pang</a>
+    <nav class="nav-tabs">
+      <button class="active" onclick="switchTab('features', event)">Features</button>
+      <button onclick="switchTab('success', event)">Success Stories</button>
+      <button onclick="switchTab('demo', event)">Demo</button>
+      <button onclick="switchTab('pricing', event)">Pricing</button>
+      <button onclick="switchTab('faqs', event)">FAQs</button>
+      <button onclick="switchTab('mission', event)">Our Mission</button>
+      <a href="signin.html" style="color:white; margin-left:20px; font-weight:600; text-decoration:none;">Sign In / Sign Up</a>
+    </nav>
+  </header>
+
+  <div id="features" class="tab-content active">
+    <section>
+      <h2>Features</h2>
+      <p>Our AI-powered resume builder helps you craft a professional CV in minutes. Choose templates, auto-fill sections using GPT prompts, and download as PDF.</p>
+    </section>
+  </div>
+
+  <div id="success" class="tab-content">
+    <section>
+      <h2>Success Stories</h2>
+      <p>Read how thousands of job-seekers landed interviews using our generated resumes. Real testimonials coming soon.</p>
+    </section>
+  </div>
+
+  <div id="demo" class="tab-content">
+    <section>
+      <h2>Demo</h2>
+      <p>Watch a quick walkthrough or try the live demo to see the builder in action.</p>
+    </section>
+  </div>
+
+  <div id="pricing" class="tab-content">
+    <section>
+      <h2>Pricing</h2>
+      <p>We offer a free tier and affordable paid plans. Pricing details will be added here.</p>
+    </section>
+  </div>
+
+  <div id="faqs" class="tab-content">
+    <section>
+      <h2>FAQs</h2>
+      <p>Find answers to common questions about using AI.pang.</p>
+    </section>
+  </div>
+
+  <div id="mission" class="tab-content">
+    <section>
+      <h2>Our Mission</h2>
+      <p>Our mission is to democratize access to professional resumes by leveraging AI so everyone can shine in their job search.</p>
+    </section>
+  </div>
+
+  <footer>
+    &copy; 2026 AI.pang. All rights reserved.
+  </footer>
+
+  <script>
+    // register service worker for PWA installation
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/service-worker.js')
+          .then(reg => console.log('Service Worker registered.', reg))
+          .catch(err => console.error('SW registration failed:', err));
+      });
+    }
+
+    function switchTab(tabId, event) {
+      document.querySelectorAll('.tab-content').forEach(div => {
+        div.classList.remove('active');
+      });
+      document.querySelectorAll('.nav-tabs button').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      document.getElementById(tabId).classList.add('active');
+      if (event && event.currentTarget) {
+        event.currentTarget.classList.add('active');
+      }
+    }
+  </script>
+</body>
+</html>
