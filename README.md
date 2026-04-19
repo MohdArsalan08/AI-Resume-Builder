@@ -87,7 +87,7 @@ npm start
 Frontend runs on: `http://localhost:3000`
 
 #### 3. Open in Browser
-Visit: **http://localhost:3000**
+Visit: **https://airesumebuilder0.netlify.app/**
 
 ---
 
